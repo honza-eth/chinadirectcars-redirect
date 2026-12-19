@@ -72,7 +72,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 62% 52%;
+      object-position: 56% 52%;
       transform: scale(1.03);
       transition: transform 7.5s ease-out;
       filter: contrast(1.04) saturate(1.02);
@@ -110,8 +110,10 @@
       position: relative;
       z-index: 3;
       width: 100%;
+      max-width: 100vw;
       height: 100%;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto 1fr auto;
       padding: var(--pad-y) var(--pad-x);
     }
@@ -198,7 +200,8 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      max-width: 560px;
+      max-width: 510px;
+      min-width: 0;
       padding-bottom: clamp(8px, 2vh, 28px);
     }
 
@@ -457,104 +460,145 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Tablet & Mobile: STILL strictly 100svh ZERO SCROLL! */
+    /* Tablet & Mobile: STILL strictly 100svh ZERO SCROLL & ZERO horizontal overflow! */
     @media (max-width: 900px) {
+      .topbar {
+        gap: 10px;
+      }
+
+      .brand-name {
+        font-size: 13px;
+        letter-spacing: 0.16em;
+      }
+
+      .top-links {
+        gap: 8px;
+      }
+
       .top-link {
         display: none;
       }
 
+      .top-tel {
+        font-size: 11px;
+        padding: 6px 11px;
+        white-space: nowrap;
+      }
+
+      /* Frame the FULL glowing front of the car cleanly in the top 48% of the phone screen! */
+      .slide {
+        bottom: auto;
+        height: 50svh;
+      }
+
       .slide img {
-        object-position: 72% 32%;
+        object-position: 67% 58%;
       }
 
       .vignette {
         background:
-          linear-gradient(180deg, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.08) 22%, rgba(6, 7, 9, 0.18) 38%, rgba(6, 7, 9, 0.88) 56%, rgba(6, 7, 9, 0.98) 76%, #060709 100%);
+          linear-gradient(180deg, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.05) 14%, rgba(6, 7, 9, 0.0) 32%, rgba(6, 7, 9, 0.85) 46%, #060709 52%, #060709 100%);
       }
 
       .shell {
-        padding: 18px 20px max(18px, env(safe-area-inset-bottom));
+        padding: 16px 18px max(16px, env(safe-area-inset-bottom));
       }
 
       .hero {
         justify-content: flex-end;
         max-width: 100%;
-        padding-bottom: 16px;
+        width: 100%;
+        padding-bottom: 14px;
       }
 
       .eyebrow {
         font-size: 10px;
-        margin-bottom: 10px;
+        letter-spacing: 0.15em;
+        margin-bottom: 8px;
       }
 
       h1 {
-        font-size: clamp(2.05rem, 8.2vw, 2.7rem);
-        margin-bottom: 12px;
+        font-size: clamp(1.85rem, 7.6vw, 2.45rem);
+        line-height: 1.05;
+        margin-bottom: 10px;
       }
 
       .lead {
-        font-size: 0.92rem;
-        line-height: 1.48;
-        margin-bottom: 16px;
+        font-size: 0.875rem;
+        line-height: 1.46;
+        max-width: 100%;
+        margin-bottom: 14px;
       }
 
       .pillars {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
         width: 100%;
-        margin-bottom: 18px;
+        margin-bottom: 16px;
       }
 
       .pillar {
-        padding-left: 9px;
+        padding-left: 8px;
+        min-width: 0;
       }
 
       .pillar-k {
-        font-size: 12px;
+        font-size: 11.5px;
         white-space: normal;
+        line-height: 1.2;
       }
 
       .pillar-v {
-        font-size: 10.5px;
+        font-size: 10px;
         white-space: normal;
+        line-height: 1.25;
       }
 
       .actions {
         width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
         gap: 8px;
       }
 
       .btn {
-        flex: 1 1 auto;
+        width: 100%;
         justify-content: center;
-        height: 44px;
-        padding: 0 16px;
-        font-size: 13.5px;
+        height: 43px;
+        padding: 0 10px;
+        font-size: 12.5px;
+        white-space: nowrap;
       }
 
       .bottombar {
         flex-direction: column-reverse;
         align-items: stretch;
         gap: 10px;
+        width: 100%;
       }
 
       .fleet {
         align-items: flex-start;
         gap: 6px;
+        width: 100%;
       }
 
       .fleet-tabs {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
       }
 
       .fleet-tab {
-        padding: 7px 8px 9px;
-        font-size: 11px;
+        padding: 7px 4px 9px;
+        font-size: 10.5px;
         justify-content: center;
-        gap: 5px;
+        gap: 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .fleet-num {
@@ -562,10 +606,8 @@
       }
 
       .legal {
-        font-size: 10px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+        font-size: 9.5px;
+        text-align: center;
       }
     }
   </style>
