@@ -205,35 +205,14 @@
       padding-bottom: clamp(8px, 2vh, 28px);
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      margin-bottom: clamp(14px, 2.2vh, 24px);
-      animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
-    }
-
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 10px rgba(224, 58, 47, 0.85);
-    }
-
     h1 {
-      font-size: clamp(2.55rem, 4.9vw, 4.55rem);
+      font-size: clamp(2.65rem, 5.0vw, 4.65rem);
       font-weight: 400;
       line-height: 1.03;
       letter-spacing: -0.036em;
       color: var(--ink);
-      margin-bottom: clamp(16px, 2.5vh, 26px);
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+      margin-bottom: clamp(18px, 2.6vh, 28px);
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
     }
 
     h1 .dim {
@@ -508,18 +487,12 @@
         justify-content: flex-end;
         max-width: 100%;
         width: 100%;
-        padding-bottom: 14px;
-      }
-
-      .eyebrow {
-        font-size: 10px;
-        letter-spacing: 0.15em;
-        margin-bottom: 8px;
+        padding-bottom: 12px;
       }
 
       h1 {
-        font-size: clamp(1.85rem, 7.6vw, 2.45rem);
-        line-height: 1.05;
+        font-size: clamp(1.95rem, 7.8vw, 2.5rem);
+        line-height: 1.04;
         margin-bottom: 10px;
       }
 
@@ -586,13 +559,13 @@
       .fleet-tabs {
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 6px;
       }
 
       .fleet-tab {
-        padding: 7px 4px 9px;
-        font-size: 10.5px;
+        padding: 7px 8px 9px;
+        font-size: 11px;
         justify-content: center;
         gap: 0;
         min-width: 0;
@@ -623,7 +596,10 @@
       <img src="assets/hero-zeekr-9x.webp" alt="Zeekr 9X Black Obsidian" loading="eager">
     </div>
     <div class="slide" data-slide="2">
-      <img src="assets/hero-zeekr-007gt.webp" alt="Zeekr 007 GT" loading="eager">
+      <img src="assets/hero-voyah-taishan.webp" alt="Voyah Taishan" loading="eager">
+    </div>
+    <div class="slide" data-slide="3">
+      <img src="assets/hero-xiaomi-yu7.webp" alt="Xiaomi YU7" loading="eager">
     </div>
   </div>
 
@@ -645,11 +621,6 @@
     </header>
 
     <main class="hero">
-      <div class="eyebrow">
-        <span class="eyebrow-dot"></span>
-        <span>Čína → ČR napřímo · Ostrava</span>
-      </div>
-
       <h1>
         Vozy z Číny.
         <span class="dim">End-to-end pod naší kontrolou.</span>
@@ -705,7 +676,12 @@
           </button>
           <button class="fleet-tab" type="button" role="tab" aria-selected="false" data-idx="2">
             <span class="fleet-num">03</span>
-            <span>Zeekr 007 GT</span>
+            <span>Voyah Taishan</span>
+            <span class="fleet-bar"></span>
+          </button>
+          <button class="fleet-tab" type="button" role="tab" aria-selected="false" data-idx="3">
+            <span class="fleet-num">04</span>
+            <span>Xiaomi YU7</span>
             <span class="fleet-bar"></span>
           </button>
         </div>
