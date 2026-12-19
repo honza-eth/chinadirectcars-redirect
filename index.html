@@ -316,20 +316,6 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
-    .btn-glass {
-      background: var(--glass);
-      color: var(--ink);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-
-    .btn-glass:hover {
-      background: var(--glass-hover);
-      border-color: rgba(255, 255, 255, 0.32);
-      transform: translateY(-1px);
-    }
-
     /* Bottom bar: discreet legal + real imported cars switcher */
     .bottombar {
       display: flex;
@@ -380,12 +366,11 @@
       font-size: 12.5px;
       font-weight: 400;
       letter-spacing: 0.01em;
-      padding: 9px 14px 11px;
+      padding: 9px 15px 11px;
       border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
       overflow: hidden;
       transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
@@ -399,16 +384,6 @@
       color: var(--ink);
       background: rgba(255, 255, 255, 0.09);
       border-color: rgba(255, 255, 255, 0.34);
-    }
-
-    .fleet-num {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--ink-muted);
-    }
-
-    .fleet-tab.is-active .fleet-num {
-      color: var(--accent);
     }
 
     .fleet-bar {
@@ -529,17 +504,15 @@
 
       .actions {
         width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        display: flex;
       }
 
       .btn {
         width: 100%;
         justify-content: center;
-        height: 43px;
-        padding: 0 10px;
-        font-size: 12.5px;
+        height: 45px;
+        padding: 0 20px;
+        font-size: 13.5px;
         white-space: nowrap;
       }
 
@@ -572,10 +545,6 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
-      }
-
-      .fleet-num {
-        display: none;
       }
 
       .legal {
@@ -650,9 +619,6 @@
           <span>Napsat na WhatsApp</span>
           <span aria-hidden="true">↗</span>
         </a>
-        <a class="btn btn-glass" href="mailto:jan@casabuena.cz?subject=Popt%C3%A1vka%20dovozu%20vozu%20%E2%80%94%20ChinaDirect%20Cars">
-          <span>jan@casabuena.cz</span>
-        </a>
       </div>
     </main>
 
@@ -665,22 +631,18 @@
         <span class="fleet-label">Příklady dovezených vozů</span>
         <div class="fleet-tabs" role="tablist">
           <button class="fleet-tab is-active" type="button" role="tab" aria-selected="true" data-idx="0">
-            <span class="fleet-num">01</span>
             <span>AUDI E5 Sportback</span>
             <span class="fleet-bar"></span>
           </button>
           <button class="fleet-tab" type="button" role="tab" aria-selected="false" data-idx="1">
-            <span class="fleet-num">02</span>
             <span>Zeekr 9X</span>
             <span class="fleet-bar"></span>
           </button>
           <button class="fleet-tab" type="button" role="tab" aria-selected="false" data-idx="2">
-            <span class="fleet-num">03</span>
             <span>Voyah Taishan</span>
             <span class="fleet-bar"></span>
           </button>
           <button class="fleet-tab" type="button" role="tab" aria-selected="false" data-idx="3">
-            <span class="fleet-num">04</span>
             <span>Xiaomi YU7</span>
             <span class="fleet-bar"></span>
           </button>
