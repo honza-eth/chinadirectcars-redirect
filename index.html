@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ChinaDirect Cars — Dovoz vozů z Číny end-to-end pod naší kontrolou</title>
-  <meta name="description" content="Přímý dovoz vozů z Číny s vlastním exportem a end-to-end kontrolou. Reálná čínská cena + pevný poplatek. Clo, homologace i úprava infotainmentu v ČR.">
+  <title>ChinaDirect Cars — Vozy z Číny napřímo. Bez skryté marže.</title>
+  <meta name="description" content="Přímý nákup vozů z Číny na jméno klienta bez přirážek showroomů. Koordinace přepravy, celní odbavení, homologace a registrace v ČR.">
   <meta name="theme-color" content="#060709">
-  <meta property="og:title" content="ChinaDirect Cars — Vozy z Číny. End-to-end pod naší kontrolou.">
-  <meta property="og:description" content="Vlastní export v Číně bez cizích zprostředkovatelů. Reálná čínská cena + pevný poplatek za celý řetězec až po předání v ČR.">
+  <meta property="og:title" content="ChinaDirect Cars — Vozy z Číny napřímo. Bez skryté marže.">
+  <meta property="og:description" content="Auto kupujete přímo od čínského exportéra, přes kterého dovážíme i pro sebe. Koordinujeme přepravu a v ČR zajistíme celní odbavení, homologaci i registraci.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://chinadirectcars.cz/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,7 +200,7 @@
       flex-direction: column;
       justify-content: center;
       align-items: flex-start;
-      max-width: 510px;
+      max-width: 560px;
       min-width: 0;
       padding-bottom: clamp(8px, 2vh, 28px);
     }
@@ -239,8 +239,9 @@
     /* Ultra-clean Polestar-style 3-pillar hairline strip (no cards, no borders) */
     .pillars {
       display: grid;
-      grid-template-columns: repeat(3, auto);
-      gap: clamp(18px, 2.6vw, 34px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.2vw, 28px);
+      width: 100%;
       margin-bottom: clamp(24px, 3.6vh, 38px);
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
@@ -248,6 +249,7 @@
     .pillar {
       position: relative;
       padding-left: 13px;
+      min-width: 0;
     }
 
     .pillar::before {
@@ -265,15 +267,15 @@
       font-weight: 500;
       letter-spacing: -0.01em;
       color: var(--ink);
-      white-space: nowrap;
+      line-height: 1.25;
     }
 
     .pillar-v {
       font-size: 12px;
       font-weight: 300;
       color: var(--ink-muted);
-      margin-top: 2px;
-      white-space: nowrap;
+      margin-top: 3px;
+      line-height: 1.38;
     }
 
     /* Minimal luxury CTA pills */
@@ -340,11 +342,12 @@
     }
 
     .legal {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      color: rgba(245, 245, 243, 0.36);
-      line-height: 1.5;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.01em;
+      color: rgba(245, 245, 243, 0.4);
+      line-height: 1.44;
+      max-width: 560px;
     }
 
     .fleet {
@@ -453,10 +456,10 @@
         white-space: nowrap;
       }
 
-      /* Frame the FULL glowing front of the car cleanly in the top 48% of the phone screen! */
+      /* Frame the FULL glowing front of the car cleanly in the top 42% of the phone screen! */
       .slide {
         bottom: auto;
-        height: 50svh;
+        height: 44svh;
       }
 
       .slide img {
@@ -465,38 +468,38 @@
 
       .vignette {
         background:
-          linear-gradient(180deg, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.05) 14%, rgba(6, 7, 9, 0.0) 32%, rgba(6, 7, 9, 0.85) 46%, #060709 52%, #060709 100%);
+          linear-gradient(180deg, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.05) 14%, rgba(6, 7, 9, 0.0) 28%, rgba(6, 7, 9, 0.86) 40%, #060709 46%, #060709 100%);
       }
 
       .shell {
-        padding: 16px 18px max(16px, env(safe-area-inset-bottom));
+        padding: 14px 18px max(14px, env(safe-area-inset-bottom));
       }
 
       .hero {
         justify-content: flex-end;
         max-width: 100%;
         width: 100%;
-        padding-bottom: 12px;
+        padding-bottom: 10px;
       }
 
       h1 {
-        font-size: clamp(1.95rem, 7.8vw, 2.5rem);
+        font-size: clamp(1.85rem, 7.6vw, 2.35rem);
         line-height: 1.04;
         margin-bottom: 10px;
       }
 
       .lead {
-        font-size: 0.875rem;
-        line-height: 1.46;
+        font-size: 0.855rem;
+        line-height: 1.44;
         max-width: 100%;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
 
       .pillars {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 8px;
         width: 100%;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
 
       .pillar {
@@ -505,13 +508,13 @@
       }
 
       .pillar-k {
-        font-size: 11.5px;
+        font-size: 11px;
         white-space: normal;
         line-height: 1.2;
       }
 
       .pillar-v {
-        font-size: 10px;
+        font-size: 9.8px;
         white-space: normal;
         line-height: 1.25;
       }
@@ -525,16 +528,16 @@
       .btn {
         width: 100%;
         justify-content: center;
-        height: 42px;
+        height: 40px;
         padding: 0 18px;
-        font-size: 13px;
+        font-size: 12.5px;
         white-space: nowrap;
       }
 
       .bottombar {
         flex-direction: column-reverse;
         align-items: stretch;
-        gap: 10px;
+        gap: 9px;
         width: 100%;
       }
 
@@ -563,7 +566,9 @@
       }
 
       .legal {
-        font-size: 9.5px;
+        font-size: 8.8px;
+        line-height: 1.32;
+        max-width: 100%;
         text-align: center;
       }
     }
@@ -615,31 +620,31 @@
 
     <main class="hero">
       <h1>
-        Vozy z Číny.
-        <span class="dim">End-to-end pod naší kontrolou.</span>
+        Vozy z Číny napřímo.
+        <span class="dim">Bez skryté marže.</span>
       </h1>
 
       <p class="lead">
-        <strong>Vlastní export přímo v Číně</strong> — bez spoléhání na cizí dodavatele a zprostředkovatele. Platíte reálnou čínskou cenu vozu + předem dohodnutý pevný poplatek za celý řetězec až po předání v ČR.
+        <strong>Auto kupujete přímo na své jméno</strong> od čínského exportéra, přes kterého dovážíme i pro sebe. Za vůz platíte skutečnou vývozní cenu bez přirážek showroomů. My koordinujeme přepravu a v ČR zajistíme celní odbavení, homologaci i registraci.
       </p>
 
       <div class="pillars" aria-label="Klíčové principy">
         <div class="pillar">
-          <div class="pillar-k">Vlastní export</div>
-          <div class="pillar-v">Kontrola od nákupu v Číně</div>
+          <div class="pillar-k">Přímá koupě</div>
+          <div class="pillar-v">Kupní smlouva a faktura od exportéra.</div>
         </div>
         <div class="pillar">
-          <div class="pillar-k">Open-book model</div>
-          <div class="pillar-v">Čínská cena + pevný poplatek</div>
+          <div class="pillar-k">Bez antisubvenčního cla</div>
+          <div class="pillar-v">EV a EREV nad 6 000 km a 6 měsíců.</div>
         </div>
         <div class="pillar">
-          <div class="pillar-k">Komplet v ČR</div>
-          <div class="pillar-v">Clo, homologace &amp; infotainment</div>
+          <div class="pillar-k">Transparentní provize</div>
+          <div class="pillar-v">Odbavení v ČR. Infotainment samostatně.</div>
         </div>
       </div>
 
       <div class="actions">
-        <a class="btn btn-primary" href="https://wa.me/420735915342?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20dovoz%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://wa.me/420735915342?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20koordinaci%20dovozu%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
           <span>Napsat na WhatsApp</span>
           <span aria-hidden="true">↗</span>
         </a>
@@ -651,7 +656,7 @@
 
     <footer class="bottombar">
       <div class="legal">
-        <span>Casa Buena s.r.o. · IČO 23325151 · Ostrava</span>
+        <span>ChinaDirect Cars (Casa Buena s.r.o., IČO 23325151, Ostrava) zajišťuje zprostředkování přímého nákupu, koordinaci dovozu a odbavení v EU a ČR. Kupní smlouvu na vůz uzavírá klient přímo s čínským exportérem; Casa Buena s.r.o. nevystupuje jako prodávající vozidla a práva z vad či případné záruky se řídí touto kupní smlouvou.</span>
       </div>
 
       <div class="fleet" aria-label="Příklady dovezených vozů">
