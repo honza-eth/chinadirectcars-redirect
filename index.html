@@ -355,7 +355,11 @@
 
     .action-email {
       flex-basis: 100%;
-      margin-top: -8px;
+      margin-top: -6px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 26px;
     }
 
     .btn-ghost {
@@ -375,6 +379,17 @@
     .btn-ghost:hover {
       color: var(--ink);
       border-bottom-color: var(--ink);
+    }
+
+    .btn-ghost-strong {
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom-color: rgba(245, 245, 243, 0.55);
+    }
+
+    .btn-ghost-strong:hover {
+      color: #fff;
+      border-bottom-color: var(--accent);
     }
 
     /* Bottom bar: discreet legal + architectural hairline fleet switcher */
@@ -597,6 +612,8 @@
       .action-email {
         flex-basis: auto;
         width: 100%;
+        justify-content: center;
+        gap: 6px 18px;
         text-align: center;
         margin-top: 2px;
       }
@@ -689,6 +706,7 @@
       </a>
       <nav class="top-links" aria-label="Sociální sítě a kontakt">
         <a class="top-link" href="https://auta.chinadirectcars.cz/" style="color:var(--ink)">Vyhledávač vozů</a>
+        <a class="top-link" href="https://auta.chinadirectcars.cz/#kalkulace" style="color:var(--ink)">Kalkulace a záruka</a>
         <a class="top-link" href="https://www.instagram.com/chinadirectcars/" target="_blank" rel="noopener noreferrer">Instagram</a>
         <a class="top-link" href="https://www.tiktok.com/@chinadirectcars" target="_blank" rel="noopener noreferrer">TikTok</a>
         <a class="top-link" href="https://www.youtube.com/@chinadirectcars" target="_blank" rel="noopener noreferrer">YouTube</a>
@@ -733,6 +751,9 @@
           <span>Napsat na WhatsApp</span>
         </a>
         <div class="action-email">
+          <a class="btn btn-ghost btn-ghost-strong" href="https://auta.chinadirectcars.cz/#kalkulace">
+            <span>Příklad kalkulace, pojištění a financování →</span>
+          </a>
           <a class="btn btn-ghost" href="mailto:honza@chinadirectcars.cz">
             <span>honza@chinadirectcars.cz</span>
           </a>
