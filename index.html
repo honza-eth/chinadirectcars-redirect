@@ -316,6 +316,20 @@
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+
     /* Bottom bar: discreet legal + real imported cars switcher */
     .bottombar {
       display: flex;
@@ -505,14 +519,15 @@
       .actions {
         width: 100%;
         display: flex;
+        gap: 8px;
       }
 
       .btn {
         width: 100%;
         justify-content: center;
-        height: 45px;
-        padding: 0 20px;
-        font-size: 13.5px;
+        height: 42px;
+        padding: 0 18px;
+        font-size: 13px;
         white-space: nowrap;
       }
 
@@ -616,9 +631,12 @@
       </div>
 
       <div class="actions">
-        <a class="btn btn-primary" href="https://wa.me/420608616685?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20dovoz%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
+        <a class="btn btn-primary" href="https://wa.me/420735915342?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20dovoz%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
           <span>Napsat na WhatsApp</span>
           <span aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn-ghost" href="mailto:honza@chinadirectcars.cz">
+          <span>honza@chinadirectcars.cz</span>
         </a>
       </div>
     </main>
