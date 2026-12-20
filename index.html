@@ -568,6 +568,14 @@
       }
     }
   </style>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CL1G3SX3PF"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CL1G3SX3PF');
+  </script>
 </head>
 <body>
 
@@ -698,11 +706,23 @@
       timer = setInterval(() => goTo(current + 1), 6500);
     }
 
+    function track(name, params) {
+      if (typeof gtag === 'function') gtag('event', name, params || {});
+    }
+
     tabs.forEach((t) => {
       t.addEventListener('click', () => {
         goTo(Number(t.dataset.idx));
+        track('car_switch', {model: t.textContent.trim()});
         startAuto();
       });
+    });
+
+    document.querySelector('a[href*="wa.me/"]')?.addEventListener('click', () => track('whatsapp_click', {channel: 'whatsapp_business'}));
+    document.querySelector('a[href^="mailto:"]')?.addEventListener('click', () => track('email_click', {address: 'honza@chinadirectcars.cz'}));
+    document.querySelector('a[href^="tel:"]')?.addEventListener('click', () => track('phone_click'));
+    document.querySelectorAll('.top-link').forEach((el) => {
+      el.addEventListener('click', () => track('social_click', {network: el.textContent.trim().toLowerCase()}));
     });
 
     startAuto();
