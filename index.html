@@ -12,19 +12,19 @@
   <meta property="og:url" content="https://chinadirectcars.cz/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500&family=Saira:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #060709;
       --ink: #f5f5f3;
       --ink-soft: rgba(245, 245, 243, 0.72);
-      --ink-muted: rgba(245, 245, 243, 0.44);
+      --ink-muted: rgba(245, 245, 243, 0.50);
       --line: rgba(255, 255, 255, 0.14);
       --glass: rgba(255, 255, 255, 0.06);
       --glass-hover: rgba(255, 255, 255, 0.13);
       --accent: #e03a2f;
-      --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-display: "Saira", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: "Barlow", -apple-system, BlinkMacSystemFont, sans-serif;
       --pad-x: clamp(24px, 5vw, 72px);
       --pad-y: clamp(20px, 3.6vh, 42px);
     }
@@ -91,8 +91,8 @@
       z-index: 1;
       pointer-events: none;
       background:
-        linear-gradient(98deg, rgba(6, 7, 9, 0.94) 0%, rgba(6, 7, 9, 0.78) 31%, rgba(6, 7, 9, 0.28) 54%, rgba(6, 7, 9, 0.04) 76%, rgba(6, 7, 9, 0.25) 100%),
-        linear-gradient(180deg, rgba(6, 7, 9, 0.56) 0%, rgba(6, 7, 9, 0.0) 22%, rgba(6, 7, 9, 0.0) 70%, rgba(6, 7, 9, 0.84) 100%);
+        linear-gradient(98deg, rgba(6, 7, 9, 0.96) 0%, rgba(6, 7, 9, 0.84) 35%, rgba(6, 7, 9, 0.36) 54%, rgba(6, 7, 9, 0.05) 76%, rgba(6, 7, 9, 0.25) 100%),
+        linear-gradient(180deg, rgba(6, 7, 9, 0.56) 0%, rgba(6, 7, 9, 0.0) 22%, rgba(6, 7, 9, 0.0) 70%, rgba(6, 7, 9, 0.86) 100%);
     }
 
     /* Ultra-subtle organic photographic grain */
@@ -144,9 +144,10 @@
     }
 
     .brand-name {
-      font-size: 15px;
+      font-family: var(--font-display);
+      font-size: 14px;
       font-weight: 500;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
     }
 
@@ -162,6 +163,7 @@
     }
 
     .top-link {
+      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 400;
       letter-spacing: 0.04em;
@@ -175,23 +177,24 @@
     }
 
     .top-tel {
-      font-family: var(--font-mono);
-      font-size: 12px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
       color: var(--ink);
       text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(6, 7, 9, 0.36);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: background 0.2s ease, border-color 0.2s ease;
+      padding: 0 0 0 20px;
+      border: none;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 0;
+      background: none;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
     .top-tel:hover {
-      background: var(--glass-hover);
-      border-color: rgba(255, 255, 255, 0.32);
+      color: #ffffff;
+      border-left-color: rgba(255, 255, 255, 0.45);
     }
 
     /* Main editorial hero block */
@@ -206,27 +209,29 @@
     }
 
     h1 {
-      font-size: clamp(2.35rem, 4.05vw, 3.65rem);
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 3.85vw, 3.5rem);
       font-weight: 400;
       line-height: 1.05;
-      letter-spacing: -0.036em;
+      letter-spacing: -0.02em;
       color: var(--ink);
-      margin-bottom: clamp(18px, 2.6vh, 28px);
+      margin-bottom: clamp(18px, 2.6vh, 26px);
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
     }
 
     h1 .dim {
       display: block;
       font-weight: 300;
-      color: rgba(245, 245, 243, 0.58);
+      color: rgba(245, 245, 243, 0.56);
     }
 
     .lead {
-      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      font-family: var(--font-sans);
+      font-size: clamp(0.98rem, 1.18vw, 1.08rem);
       font-weight: 300;
-      line-height: 1.58;
+      line-height: 1.56;
       color: var(--ink-soft);
-      max-width: 46ch;
+      max-width: 47ch;
       margin-bottom: clamp(22px, 3.2vh, 34px);
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
     }
@@ -236,13 +241,14 @@
       color: var(--ink);
     }
 
-    /* Ultra-clean Polestar-style 3-pillar hairline strip (no cards, no borders) */
+    /* Architectural 3-pillar hairline strip */
     .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: clamp(16px, 2.2vw, 28px);
       width: 100%;
-      margin-bottom: clamp(24px, 3.6vh, 38px);
+      max-width: 520px;
+      margin-bottom: clamp(26px, 3.8vh, 42px);
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
     }
 
@@ -263,76 +269,91 @@
     }
 
     .pillar-k {
-      font-size: 13.5px;
+      font-family: var(--font-display);
+      font-size: 13px;
       font-weight: 500;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.02em;
       color: var(--ink);
       line-height: 1.25;
     }
 
     .pillar-v {
-      font-size: 12px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
       font-weight: 300;
-      color: var(--ink-muted);
+      color: rgba(245, 245, 243, 0.56);
       margin-top: 3px;
       line-height: 1.38;
     }
 
-    /* Minimal luxury CTA pills */
+    /* Porsche x Polestar architectural CTAs (zero rounded pills, zero glass blur) */
     .actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 28px;
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      height: 48px;
-      padding: 0 24px;
-      border-radius: 999px;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 500;
-      letter-spacing: 0.01em;
+      gap: 14px;
+      height: 46px;
       text-decoration: none;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
     .btn:active {
-      transform: scale(0.985);
+      opacity: 0.88;
     }
 
     .btn-primary {
-      background: var(--ink);
-      color: #090a0d;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      padding: 0 22px;
+      border-radius: 2px;
+      background: #f2f2ef;
+      color: #08090b;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      box-shadow: inset 0 0 0 var(--accent);
+    }
+
+    .btn-primary svg {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      flex-shrink: 0;
     }
 
     .btn-primary:hover {
       background: #ffffff;
-      transform: translateY(-1px);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 3px 0 0 var(--accent);
+    }
+
+    .btn-primary:hover svg {
+      transform: translateX(4px);
     }
 
     .btn-ghost {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--ink);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      padding: 0 2px;
+      border: none;
+      border-bottom: 1px solid rgba(245, 245, 243, 0.34);
+      border-radius: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.3);
-      transform: translateY(-1px);
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
-    /* Bottom bar: discreet legal + real imported cars switcher */
+    /* Bottom bar: discreet legal + architectural hairline fleet switcher */
     .bottombar {
       display: flex;
       align-items: flex-end;
@@ -343,9 +364,9 @@
 
     .legal {
       font-family: var(--font-sans);
-      font-size: 10.5px;
+      font-size: 11px;
       letter-spacing: 0.01em;
-      color: rgba(245, 245, 243, 0.4);
+      color: rgba(245, 245, 243, 0.42);
       line-height: 1.44;
       max-width: 560px;
     }
@@ -358,8 +379,9 @@
     }
 
     .fleet-label {
-      font-family: var(--font-mono);
+      font-family: var(--font-display);
       font-size: 10px;
+      font-weight: 500;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -367,46 +389,45 @@
 
     .fleet-tabs {
       display: flex;
-      align-items: center;
-      gap: 8px;
+      align-items: stretch;
+      gap: 20px;
     }
 
     .fleet-tab {
       position: relative;
       appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(6, 7, 9, 0.44);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      color: var(--ink-soft);
-      font-family: var(--font-sans);
-      font-size: 12.5px;
+      border: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 0;
+      background: transparent;
+      color: rgba(245, 245, 243, 0.5);
+      font-family: var(--font-display);
+      font-size: 12px;
       font-weight: 400;
-      letter-spacing: 0.01em;
-      padding: 9px 15px 11px;
-      border-radius: 10px;
+      letter-spacing: 0.04em;
+      padding: 10px 2px 4px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      overflow: hidden;
-      transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: color 0.25s ease, border-color 0.25s ease;
     }
 
     .fleet-tab:hover {
       color: var(--ink);
-      border-color: rgba(255, 255, 255, 0.26);
+      border-top-color: rgba(255, 255, 255, 0.42);
     }
 
     .fleet-tab.is-active {
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.34);
+      border-top-color: rgba(255, 255, 255, 0.32);
+      background: transparent;
     }
 
     .fleet-bar {
       position: absolute;
       left: 0;
-      bottom: 0;
+      top: -1px;
+      bottom: auto;
       height: 2px;
       width: 0%;
       background: var(--accent);
@@ -451,8 +472,9 @@
       }
 
       .top-tel {
-        font-size: 11px;
-        padding: 6px 11px;
+        border-left: none;
+        padding: 0;
+        font-size: 12px;
         white-space: nowrap;
       }
 
@@ -522,16 +544,31 @@
       .actions {
         width: 100%;
         display: flex;
+        flex-direction: column;
+        align-items: stretch;
         gap: 8px;
       }
 
       .btn {
         width: 100%;
         justify-content: center;
+        white-space: nowrap;
+      }
+
+      .btn-primary {
+        height: 42px;
+        padding: 0 18px;
+        font-size: 11.5px;
+        border-radius: 2px;
+      }
+
+      .btn-ghost {
         height: 40px;
         padding: 0 18px;
-        font-size: 12.5px;
-        white-space: nowrap;
+        font-size: 13px;
+        border: 1px solid rgba(245, 245, 243, 0.22);
+        border-radius: 2px;
+        background: transparent;
       }
 
       .bottombar {
@@ -551,13 +588,13 @@
         width: 100%;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 6px;
+        gap: 10px 14px;
       }
 
       .fleet-tab {
-        padding: 7px 8px 9px;
+        padding: 8px 0 2px;
         font-size: 11px;
-        justify-content: center;
+        justify-content: flex-start;
         gap: 0;
         min-width: 0;
         white-space: nowrap;
@@ -646,7 +683,9 @@
       <div class="actions">
         <a class="btn btn-primary" href="https://wa.me/420735915342?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20koordinaci%20dovozu%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
           <span>Napsat na WhatsApp</span>
-          <span aria-hidden="true">↗</span>
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+          </svg>
         </a>
         <a class="btn btn-ghost" href="mailto:honza@chinadirectcars.cz">
           <span>honza@chinadirectcars.cz</span>
