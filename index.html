@@ -159,7 +159,7 @@
     .top-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
 
     .top-link {
@@ -169,11 +169,46 @@
       letter-spacing: 0.04em;
       color: var(--ink-soft);
       text-decoration: none;
+      white-space: nowrap;
       transition: color 0.2s ease;
     }
 
     .top-link:hover {
       color: var(--ink);
+    }
+
+    .top-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.16);
+      flex-shrink: 0;
+    }
+
+    .top-socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .top-social {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(245, 245, 243, 0.58);
+      text-decoration: none;
+      line-height: 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .top-social:hover {
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    .top-social svg {
+      width: 15px;
+      height: 15px;
+      display: block;
     }
 
     .top-tel {
@@ -184,6 +219,7 @@
       letter-spacing: 0.04em;
       color: var(--ink);
       text-decoration: none;
+      white-space: nowrap;
       padding: 0 0 0 20px;
       border: none;
       border-left: 1px solid rgba(255, 255, 255, 0.18);
@@ -227,12 +263,12 @@
 
     .lead {
       font-family: var(--font-sans);
-      font-size: clamp(0.98rem, 1.18vw, 1.08rem);
+      font-size: clamp(1rem, 1.2vw, 1.12rem);
       font-weight: 300;
       line-height: 1.56;
       color: var(--ink-soft);
-      max-width: 47ch;
-      margin-bottom: clamp(22px, 3.2vh, 34px);
+      max-width: 44ch;
+      margin-bottom: clamp(28px, 4vh, 42px);
       animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
     }
 
@@ -241,66 +277,30 @@
       color: var(--ink);
     }
 
-    /* Architectural 3-pillar hairline strip */
-    .pillars {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: clamp(16px, 2.2vw, 28px);
-      width: 100%;
-      max-width: 520px;
-      margin-bottom: clamp(26px, 3.8vh, 42px);
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
-    }
-
-    .pillar {
-      position: relative;
-      padding-left: 13px;
-      min-width: 0;
-    }
-
-    .pillar::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 3px;
-      bottom: 3px;
-      width: 1.5px;
-      background: linear-gradient(180deg, var(--accent), rgba(255, 255, 255, 0.12));
-    }
-
-    .pillar-k {
-      font-family: var(--font-display);
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .pillar-v {
-      font-family: var(--font-sans);
-      font-size: 12.5px;
-      font-weight: 300;
-      color: rgba(245, 245, 243, 0.56);
-      margin-top: 3px;
-      line-height: 1.38;
-    }
-
-    /* Porsche x Polestar architectural CTAs (zero rounded pills, zero glass blur) */
+    /* Polestar x Lucid architectural CTAs (zero rounded pills, zero glass blur) */
     .actions {
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: nowrap;
       align-items: center;
-      gap: 22px;
-      animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+      gap: 14px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      justify-content: center;
+      gap: 12px;
       height: 46px;
       text-decoration: none;
+      white-space: nowrap;
       transition: background 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -309,7 +309,8 @@
     }
 
     .btn-primary {
-      padding: 0 20px;
+      padding: 0 22px;
+      border: 1px solid #f2f2ef;
       border-radius: 2px;
       background: #f2f2ef;
       color: #08090b;
@@ -328,6 +329,7 @@
 
     .btn-primary:hover {
       background: #ffffff;
+      border-color: #ffffff;
       box-shadow: inset 3px 0 0 var(--accent);
     }
 
@@ -336,8 +338,8 @@
     }
 
     .btn-outline {
-      padding: 0 20px;
-      border: 1px solid rgba(245, 245, 243, 0.34);
+      padding: 0 22px;
+      border: 1px solid rgba(245, 245, 243, 0.32);
       border-radius: 2px;
       background: transparent;
       color: var(--ink);
@@ -353,43 +355,42 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
-    .action-email {
-      flex-basis: 100%;
-      margin-top: -6px;
+    .action-contact {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 26px;
+      gap: 10px 14px;
+      color: var(--ink-muted);
+      font-size: 13.5px;
     }
 
-    .btn-ghost {
-      height: auto;
-      padding: 0 0 3px;
-      border: none;
-      border-bottom: 1px solid rgba(245, 245, 243, 0.34);
-      border-radius: 0;
-      background: transparent;
-      color: var(--ink-soft);
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 400;
-      letter-spacing: 0.02em;
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: rgba(245, 245, 243, 0.72);
+      text-decoration: none;
+      letter-spacing: 0.015em;
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-ghost:hover {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
+    .contact-link svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+      opacity: 0.85;
     }
 
-    .btn-ghost-strong {
-      color: var(--ink);
-      font-weight: 500;
-      border-bottom-color: rgba(245, 245, 243, 0.55);
+    .contact-link:hover {
+      color: #ffffff;
+      border-bottom-color: rgba(255, 255, 255, 0.45);
     }
 
-    .btn-ghost-strong:hover {
-      color: #fff;
-      border-bottom-color: var(--accent);
+    .contact-dot {
+      color: rgba(245, 245, 243, 0.28);
+      user-select: none;
     }
 
     /* Bottom bar: discreet legal + architectural hairline fleet switcher */
@@ -497,30 +498,50 @@
         gap: 10px;
       }
 
-      .brand-name {
-        font-size: 13px;
-        letter-spacing: 0.16em;
-      }
-
-      .top-links {
+      .brand {
         gap: 8px;
       }
 
-      .top-link {
+      .brand-pip {
+        width: 14px;
+      }
+
+      .brand-name {
+        font-size: 11.5px;
+        letter-spacing: 0.12em;
+        white-space: nowrap;
+      }
+
+      .top-links {
+        gap: 10px;
+      }
+
+      .top-link,
+      .top-sep {
         display: none;
+      }
+
+      .top-socials {
+        gap: 11px;
+      }
+
+      .top-social svg {
+        width: 14px;
+        height: 14px;
       }
 
       .top-tel {
         border-left: none;
         padding: 0;
-        font-size: 12px;
+        font-size: 11px;
         white-space: nowrap;
+        display: none;
       }
 
-      /* Frame the FULL glowing front of the car cleanly in the top 42% of the phone screen! */
+      /* Frame the FULL glowing front of the car cleanly in the top 48% of the phone screen! */
       .slide {
         bottom: auto;
-        height: 44svh;
+        height: 48svh;
       }
 
       .slide img {
@@ -529,104 +550,62 @@
 
       .vignette {
         background:
-          linear-gradient(180deg, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.05) 14%, rgba(6, 7, 9, 0.0) 28%, rgba(6, 7, 9, 0.86) 40%, #060709 46%, #060709 100%);
+          linear-gradient(180deg, rgba(6, 7, 9, 0.62) 0%, rgba(6, 7, 9, 0.05) 14%, rgba(6, 7, 9, 0.0) 30%, rgba(6, 7, 9, 0.86) 44%, #060709 50%, #060709 100%);
       }
 
       .shell {
-        padding: 14px 18px max(14px, env(safe-area-inset-bottom));
+        padding: 16px 18px max(16px, env(safe-area-inset-bottom));
       }
 
       .hero {
         justify-content: flex-end;
         max-width: 100%;
         width: 100%;
-        padding-bottom: 10px;
+        padding-bottom: 18px;
       }
 
       h1 {
-        font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+        font-size: clamp(2rem, 8.2vw, 2.55rem);
         line-height: 1.04;
-        margin-bottom: 10px;
-      }
-
-      .lead {
-        font-size: 0.855rem;
-        line-height: 1.44;
-        max-width: 100%;
         margin-bottom: 12px;
       }
 
-      .pillars {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 8px;
-        width: 100%;
-        margin-bottom: 14px;
-      }
-
-      .pillar {
-        padding-left: 8px;
-        min-width: 0;
-      }
-
-      .pillar-k {
-        font-size: 11px;
-        white-space: normal;
-        line-height: 1.2;
-      }
-
-      .pillar-v {
-        font-size: 9.8px;
-        white-space: normal;
-        line-height: 1.25;
+      .lead {
+        font-size: 0.94rem;
+        line-height: 1.5;
+        max-width: 100%;
+        margin-bottom: 22px;
       }
 
       .actions {
         width: 100%;
-        display: flex;
-        flex-direction: column;
-        flex-wrap: nowrap;
         align-items: stretch;
-        gap: 8px;
+        gap: 16px;
+      }
+
+      .action-buttons {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
       }
 
       .btn {
         width: 100%;
-        justify-content: center;
-        white-space: nowrap;
+        height: 44px;
       }
 
-      .btn-primary {
-        height: 40px;
+      .btn-primary,
+      .btn-outline {
         padding: 0 18px;
         font-size: 11.5px;
-        border-radius: 2px;
       }
 
-      .btn-outline {
-        height: 38px;
-        padding: 0 18px;
-        font-size: 11px;
-        border-radius: 2px;
-      }
-
-      .action-email {
-        flex-basis: auto;
+      .action-contact {
         width: 100%;
         justify-content: center;
-        gap: 6px 18px;
-        text-align: center;
-        margin-top: 2px;
-      }
-
-      .btn-ghost {
-        width: auto;
-        height: auto;
-        padding: 0 0 2px;
-        font-size: 12.5px;
-        border: 0;
-        border-bottom: 1px solid rgba(245, 245, 243, 0.3);
-        border-radius: 0;
-        background: transparent;
+        gap: 8px 12px;
+        font-size: 13px;
       }
 
       .bottombar {
@@ -704,13 +683,24 @@
         <span class="brand-pip"></span>
         <span class="brand-name">ChinaDirect <span>Cars</span></span>
       </a>
-      <nav class="top-links" aria-label="Sociální sítě a kontakt">
-        <a class="top-link" href="https://auta.chinadirectcars.cz/" style="color:var(--ink)">Vyhledávač vozů</a>
-        <a class="top-link" href="https://auta.chinadirectcars.cz/#kalkulace" style="color:var(--ink)">Kalkulace a záruka</a>
-        <a class="top-link" href="https://www.instagram.com/chinadirectcars/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a class="top-link" href="https://www.tiktok.com/@chinadirectcars" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a class="top-link" href="https://www.youtube.com/@chinadirectcars" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a class="top-link" href="https://www.facebook.com/profile.php?id=61597331287956" target="_blank" rel="noopener noreferrer">Facebook</a>
+      <nav class="top-links" aria-label="Navigace a sociální sítě">
+        <a class="top-link" href="https://auta.chinadirectcars.cz/" style="color:var(--ink)">Vyhledávač</a>
+        <a class="top-link" href="https://auta.chinadirectcars.cz/#kalkulace">Kalkulace a záruka</a>
+        <span class="top-sep" aria-hidden="true"></span>
+        <div class="top-socials" aria-label="Sociální sítě">
+          <a class="top-social" data-social="instagram" href="https://www.instagram.com/chinadirectcars/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a class="top-social" data-social="tiktok" href="https://www.tiktok.com/@chinadirectcars" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3h-3v12.2a2.8 2.8 0 1 1-2.2-2.74V9.36a5.8 5.8 0 1 0 5.2 5.77V9.4a7.1 7.1 0 0 0 4.2 1.38V7.72A4.2 4.2 0 0 1 16.5 3Z"/></svg>
+          </a>
+          <a class="top-social" data-social="youtube" href="https://www.youtube.com/@chinadirectcars" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46a2.75 2.75 0 0 0-1.94 1.95A28.7 28.7 0 0 0 2 12a28.7 28.7 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.7 28.7 0 0 0 22 12a28.7 28.7 0 0 0-.42-4.81ZM10 15.1V8.9l5.2 3.1L10 15.1Z"/></svg>
+          </a>
+          <a class="top-social" data-social="facebook" href="https://www.facebook.com/profile.php?id=61597331287956" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-8.1h2.7l.4-3.15h-3.1V7.74c0-.91.25-1.53 1.56-1.53h1.67V3.39A22.2 22.2 0 0 0 14.3 3.27c-2.4 0-4.05 1.47-4.05 4.16v2.32H7.53v3.15h2.72V21h3.25Z"/></svg>
+          </a>
+        </div>
         <a class="top-tel" href="tel:+420608616685">+420 608 616 685</a>
       </nav>
     </header>
@@ -722,41 +712,28 @@
       </h1>
 
       <p class="lead">
-        <strong>Auto kupujete přímo na své jméno</strong> od čínského exportéra, přes kterého dovážíme i pro sebe. Za vůz platíte skutečnou vývozní cenu bez přirážek showroomů. My koordinujeme přepravu a v ČR zajistíme celní odbavení, homologaci i registraci.
+        <strong>Auto kupujete přímo od čínského exportéra.</strong> My koordinujeme dopravu do Ostravy, celní odbavení, homologaci i registraci v ČR.
       </p>
 
-      <div class="pillars" aria-label="Klíčové principy">
-        <div class="pillar">
-          <div class="pillar-k">Přímá koupě</div>
-          <div class="pillar-v">Kupní smlouva a faktura od exportéra.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-k">Bez antisubvenčního cla</div>
-          <div class="pillar-v">EV a EREV nad 6 000 km a 6 měsíců.</div>
-        </div>
-        <div class="pillar">
-          <div class="pillar-k">Transparentní provize</div>
-          <div class="pillar-v">Odbavení v ČR. Tipy na pojištění poruch i financování.</div>
-        </div>
-      </div>
-
       <div class="actions">
-        <a class="btn btn-primary" href="https://auta.chinadirectcars.cz/">
-          <span>Vyhledat vůz v Číně</span>
-          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
-          </svg>
-        </a>
-        <a class="btn btn-outline" href="https://wa.me/420735915342?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20koordinaci%20dovozu%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
-          <span>Napsat na WhatsApp</span>
-        </a>
-        <div class="action-email">
-          <a class="btn btn-ghost btn-ghost-strong" href="https://auta.chinadirectcars.cz/#kalkulace">
-            <span>Příklad kalkulace, pojištění a financování →</span>
+        <div class="action-buttons">
+          <a class="btn btn-primary" href="https://auta.chinadirectcars.cz/">
+            <span>Vyhledat vůz v Číně</span>
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/>
+            </svg>
           </a>
-          <a class="btn btn-ghost" href="mailto:honza@chinadirectcars.cz">
-            <span>honza@chinadirectcars.cz</span>
+          <a class="btn btn-outline" href="https://auta.chinadirectcars.cz/#kalkulace">
+            <span>Kalkulace a záruka</span>
           </a>
+        </div>
+        <div class="action-contact">
+          <a class="contact-link" href="https://wa.me/420735915342?text=Dobr%C3%BD%20den%2C%20m%C3%A1m%20z%C3%A1jem%20o%20koordinaci%20dovozu%20vozu%20z%20%C4%8C%C3%ADny%20p%C5%99es%20ChinaDirect%20Cars." target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.46 15.05L2.3 21.7l4.78-1.25A9.9 9.9 0 1 0 12.04 2Zm0 18.08a8.16 8.16 0 0 1-4.16-1.14l-.3-.18-2.84.74.76-2.77-.2-.31a8.18 8.18 0 1 1 6.74 3.66Zm4.48-6.12c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.28.18-.53.06a6.68 6.68 0 0 1-1.97-1.21 7.36 7.36 0 0 1-1.36-1.69c-.14-.24-.02-.38.1-.5s.25-.28.37-.43a1.68 1.68 0 0 0 .25-.41.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31 2.75 2.75 0 0 0-.86 2.04 4.78 4.78 0 0 0 1 2.54 10.95 10.95 0 0 0 4.2 3.71 14.1 14.1 0 0 0 1.4.52 3.38 3.38 0 0 0 1.55.1 2.53 2.53 0 0 0 1.66-1.17 2.06 2.06 0 0 0 .14-1.17c-.06-.1-.22-.16-.47-.28Z"/></svg>
+            <span>Napsat na WhatsApp</span>
+          </a>
+          <span class="contact-dot" aria-hidden="true">·</span>
+          <a class="contact-link" href="mailto:honza@chinadirectcars.cz">honza@chinadirectcars.cz</a>
         </div>
       </div>
     </main>
@@ -834,8 +811,8 @@
     document.querySelectorAll('a[href*="auta.chinadirectcars.cz"]').forEach((el) => el.addEventListener('click', () => track('finder_click')));
     document.querySelector('a[href^="mailto:"]')?.addEventListener('click', () => track('email_click', {address: 'honza@chinadirectcars.cz'}));
     document.querySelector('a[href^="tel:"]')?.addEventListener('click', () => track('phone_click'));
-    document.querySelectorAll('.top-link').forEach((el) => {
-      el.addEventListener('click', () => track('social_click', {network: el.textContent.trim().toLowerCase()}));
+    document.querySelectorAll('.top-social').forEach((el) => {
+      el.addEventListener('click', () => track('social_click', {network: el.dataset.social || ''}));
     });
 
     startAuto();
